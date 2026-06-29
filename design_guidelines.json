@@ -1,0 +1,201 @@
+{
+  "theme_and_archetype": {
+    "theme": "dark",
+    "archetype": "Hybrid 1/3 (Dark Organic & Soft Trust)",
+    "vibe": "Calma, Confiança, Motivação, Organização, Humanidade. Never cold-corporate, aggressive, cluttered, or complex.",
+    "reasoning": "User mandated Dark Mode and a calm, trusting, humanized vibe. We blend Organic & Earthy (for trust/calm) with Pastel & Soft (for human connection). We avoid pure blacks and use deep tinted slates to keep it warm and breathable."
+  },
+  "colors": {
+    "primary": {
+      "base": "#60A5FA",
+      "hover": "#3B82F6",
+      "name": "Soft Blue (Trust & Stability)",
+      "tailwind": "blue-400"
+    },
+    "secondary": {
+      "base": "#34D399",
+      "hover": "#10B981",
+      "name": "Soft Green (Progress & Completion)",
+      "tailwind": "emerald-400"
+    },
+    "accent": {
+      "base": "#F472B6",
+      "hover": "#EC4899",
+      "alt": "#C084FC",
+      "name": "Soft Pink / Soft Purple (Relationship & Connection)",
+      "tailwind": "pink-400"
+    },
+    "neutrals": {
+      "background": "#020617",
+      "surface": "#0F172A",
+      "surface_elevated": "#1E293B",
+      "border": "#334155",
+      "text_primary": "#F8FAFC",
+      "text_secondary": "#94A3B8",
+      "text_tertiary": "#64748B"
+    },
+    "status": {
+      "success": "#34D399",
+      "error": "#F87171",
+      "warning": "#FBBF24",
+      "info": "#60A5FA"
+    },
+    "e1_rules": {
+      "tinted_grey": "NEVER use pure #000000. Background is slate-950 (#020617) for a deep, breathable canvas.",
+      "contrast": "Maintain APCA/WCAG AA contrast. Text on primary buttons must be deep navy/slate-950 for readability, not white."
+    }
+  },
+  "typography": {
+    "families": {
+      "heading": "'Geist', sans-serif",
+      "body": "'Inter', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "hierarchy": {
+      "h1": {
+        "size": "text-4xl md:text-5xl",
+        "weight": "font-bold",
+        "tracking": "tracking-tight",
+        "line_height": "leading-tight",
+        "px_equivalent": "32px - 40px"
+      },
+      "h2": {
+        "size": "text-2xl md:text-3xl",
+        "weight": "font-semibold",
+        "tracking": "tracking-tight",
+        "line_height": "leading-snug",
+        "px_equivalent": "24px - 28px"
+      },
+      "h3": {
+        "size": "text-lg md:text-xl",
+        "weight": "font-medium",
+        "tracking": "tracking-normal",
+        "line_height": "leading-snug",
+        "px_equivalent": "18px - 22px"
+      },
+      "body": {
+        "size": "text-sm md:text-base",
+        "weight": "font-normal",
+        "tracking": "tracking-normal",
+        "line_height": "leading-relaxed",
+        "px_equivalent": "14px - 16px"
+      },
+      "small": {
+        "size": "text-xs",
+        "weight": "font-medium",
+        "tracking": "tracking-wide",
+        "text_transform": "uppercase"
+      }
+    },
+    "e1_rules": {
+      "anti_default": "Geist for headings to avoid the generic Inter look, while keeping Inter for highly legible body text as requested by the user."
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing. Elements must breathe to convey calm and organization.",
+    "containers": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "dashboard_layout": {
+      "desktop": "Fixed Sidebar (w-64 or w-72) on the left, main content on the right.",
+      "mobile": "Bottom Navigation bar (fixed bottom-0, w-full, z-50). Sidebar hidden on mobile.",
+      "grid": "Bento Grid style (Mode B). Dense but highly organized. gap-6 to gap-8."
+    },
+    "marketing_layout": {
+      "grid": "Asymmetric Bento (Mode A) for features. Avoid generic alternating left/right blocks.",
+      "hero": "High visual impact, soft gradients, engaging imagery. Overlays max bg-slate-950/40."
+    },
+    "radii": {
+      "card": "rounded-3xl",
+      "button": "rounded-xl",
+      "input": "rounded-xl",
+      "nested_rule": "Inner elements must have smaller border-radius than their containers."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-blue-400 text-slate-950 hover:bg-blue-500 transition-colors shadow-sm font-medium rounded-xl",
+      "secondary": "bg-slate-800 text-slate-100 hover:bg-slate-700 border border-slate-700 transition-colors rounded-xl",
+      "ghost": "hover:bg-slate-800/50 text-slate-300 hover:text-slate-100 transition-colors rounded-xl",
+      "destructive": "bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20 rounded-xl"
+    },
+    "cards": {
+      "base": "bg-slate-900 border border-slate-800/50 shadow-sm rounded-3xl p-6",
+      "hover_state": "hover:border-slate-700 transition-colors duration-200"
+    },
+    "inputs": {
+      "base": "bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-100 placeholder:text-slate-500",
+      "focus": "focus:ring-2 focus:ring-blue-400/50 focus:border-blue-400 outline-none transition-all",
+      "states": "Visible success (green ring) and error (red ring) states."
+    },
+    "modals": {
+      "backdrop": "backdrop-blur-md bg-slate-950/60",
+      "container": "bg-slate-900 border border-slate-800 shadow-2xl rounded-3xl"
+    },
+    "glassmorphism": {
+      "header": "backdrop-blur-xl bg-slate-950/70 border-b border-slate-800/50"
+    }
+  },
+  "animations": {
+    "philosophy": "Smooth, short, no exaggeration.",
+    "duration": "duration-200 (200ms) to duration-300 (300ms)",
+    "easing": "ease-out",
+    "interactions": {
+      "hover": "hover:-translate-y-0.5 hover:scale-[1.01] transition-transform",
+      "active": "active:scale-95 transition-transform"
+    },
+    "page_transitions": "Soft fade-in (opacity-0 to opacity-100) and gentle slide-up (translate-y-4 to translate-y-0)."
+  },
+  "ui_states": {
+    "loading": "Humanized. Soft pulse animations (animate-pulse) on skeleton loaders. No aggressive or dizzying spinners.",
+    "empty": "Calm illustrations/icons, encouraging text. (e.g., 'Nenhuma tarefa ainda. Que tal planejar o dia juntos?').",
+    "error": "Clear, non-blaming, offering a solution. Soft red tones, not pure #FF0000.",
+    "success": "Celebratory but subtle. Soft green icons, maybe a micro-interaction scale bounce."
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "style": "Minimalist, stroke-width 1.5 or 2 for clarity.",
+    "reactions": "❤️ apoio, 👏 parabéns, 🔥 motivação, 💪 incentivo (Use native emojis or polished SVGs)."
+  },
+  "accessibility": {
+    "contrast": "Ensure text meets WCAG AA standards. High contrast on Dark Mode.",
+    "keyboard": "All interactive elements must be focusable. focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950.",
+    "testing": "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., `data-testid=\"login-submit-button\"`).",
+    "labels": "Aria-labels on all icon-only buttons."
+  },
+  "language": {
+    "primary": "Portuguese (Brazil)",
+    "tone": "Warm, encouraging, collaborative, empathetic."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "category": "marketing_hero",
+        "url": "https://images.unsplash.com/photo-1625463006115-09f08489f591?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwyfHxjb3VwbGUlMjBoYXBweSUyMHBob25lfGVufDB8fHx8MTc4Mjc0Mjc0MHww&ixlib=rb-4.1.0&q=85",
+        "description": "Couple sitting together smiling and looking at a phone, representing shared connection and planning.",
+        "usage": "Use in the landing page hero section or onboarding intro. Ensure a dark gradient overlay (bg-slate-950/60) so text is readable."
+      },
+      {
+        "category": "marketing_feature_friends",
+        "url": "https://images.unsplash.com/photo-1510972527921-ce03766a1cf1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwyfHxmcmllbmRzJTIwdG9nZXRoZXIlMjBjb2ZmZWV8ZW58MHx8fHwxNzgyNzQyNzQwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Friends sharing coffee together.",
+        "usage": "Use in a bento grid or feature section explaining that Companio works for friends and family, not just couples."
+      },
+      {
+        "category": "marketing_feature_notification",
+        "url": "https://images.unsplash.com/photo-1653762379954-8943c787e78b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBzbWlsaW5nJTIwaG9sZGluZyUyMHBob25lfGVufDB8fHx8MTc4Mjc0Mjc0Nnww&ixlib=rb-4.1.0&q=85",
+        "description": "Person smiling warmly while looking at their phone.",
+        "usage": "Use for the 'Encouraging Reminders / Reactions' feature section to show the emotional reward of the app."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Read this entire JSON object carefully to set up your Tailwind configuration and CSS variables.",
+    "Implement the Layout: Desktop needs a fixed Sidebar, Mobile needs a fixed Bottom Navigation.",
+    "The application MUST be built in Dark Mode as the default and primary view.",
+    "Do NOT use pure black (#000000). Use the provided slate hex codes.",
+    "All copy and placeholder text MUST be in Portuguese (Brazil).",
+    "Integrate Shadcn UI components but override their default styles to match the 'components' rules here (e.g., rounded-3xl for cards, rounded-xl for buttons).",
+    "Use Lucide-react for all standard icons.",
+    "Inject the media URLs exactly as provided. Do not use generic placeholders like via.placeholder.com.",
+    "Implement standard data-testids on all buttons, links, and forms to pass testing rules."
+  ]
+}
