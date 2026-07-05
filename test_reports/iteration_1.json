@@ -1,0 +1,32 @@
+{
+  "summary": "Full backend + frontend E2E testing for Companio SaaS. 16/16 backend pytest tests PASSED covering auth (register/login/logout/me/forgot/reset/admin), tasks CRUD + gamification (streak=1, primeira_tarefa achievement) + free-plan 15-task limit (402), partner pairing (invite code, self-connect 400, invalid 404, already-paired 400), shared task visibility, reminder permission (403 for view-only, 200 for compartilhada_lembrete), notifications (partner/reminder/completion/reaction/mark-read), feed activities + reaction toggle, checkin (own + partner mood respecting share_checkin), dashboard, subscription simulated (subscribe->premium, cancel->free), settings persistence, onboarding complete, unauth 401 for protected. Frontend E2E via Playwright: landing renders, /register creates trial user and redirects to /onboarding, onboarding shows invite code (997B38) and finishes to /app, dashboard 'Nova tarefa' modal creates task, task visible on /app/tarefas, /app/parceiro shows invite code, /app/plano shows subscribe button for trial user, /app/configuracoes name update works, logout returns to /login, admin login (admin@companio.app/Companio@2026) reaches /app. No JS errors on page; only expected 401 on /api/auth/me pre-auth and minor a11y warnings.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "TaskModal (Radix Dialog)", "issues": ["Missing `aria-describedby` on DialogContent — accessibility warning in console. Add a DialogDescription or aria-describedby={undefined} guard."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Optional: add DialogDescription (or aria-describedby) to TaskModal to silence Radix a11y warning.",
+    "Google OAuth (Emergent) button not E2E tested — verified only manually as per instructions since real Google account needed."
+  ],
+  "critical_code_review_comments": [
+    "CORS uses FRONTEND_URL env only (single origin); allow_credentials=True with explicit origin is correct.",
+    "public_user strips password_hash and _id and computes live plan_status from trial_ends_at — good.",
+    "Bcrypt used with $2b$ hash (correct); brute-force lockout after 5 attempts implemented.",
+    "seed_admin idempotent: updates password if env admin password changed — good.",
+    "server.py is ~830 lines (single-file), acceptable for MVP but consider splitting routers as it grows.",
+    "Onboarding flow currently only requires POST /onboarding/complete; visibility flag is stored but frontend/onboarding does not enforce partner connect (per requirements). OK."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "admin@companio.app / Companio@2026; fresh users created per test run",
+  "seed_data_creation": "Each pytest creates fresh users with random emails; created shared tasks tagged TEST_* — no cleanup applied (safe as isolated to test users).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests at /app/backend/tests/backend_test.py fully cover auth/tasks/partner/feed/checkin/dashboard/notifications/settings/subscription. Google OAuth requires real account. Two-browser partner UI flow not tested in Playwright but full backend partner+reminder+reaction+notification chain verified.",
+  "rca of the issue": "N/A — no failures."
+}
