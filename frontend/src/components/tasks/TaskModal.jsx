@@ -57,6 +57,9 @@ export default function TaskModal({ open, onOpenChange, task, onSaved }) {
       <DialogContent className="bg-card border-border rounded-3xl max-w-lg" data-testid="task-modal">
         <DialogHeader>
           <DialogTitle className="font-heading text-xl">{editing ? "Editar tarefa" : "Nova tarefa"}</DialogTitle>
+          <DialogDescription className="text-muted-foreground">
+            Defina os detalhes, prioridade e quem pode ver esta tarefa.
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-2">
